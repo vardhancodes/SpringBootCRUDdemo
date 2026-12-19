@@ -1,9 +1,26 @@
 package in.strikes.crudSpringBootDemo.entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Student {
+
+    @Id
+    private Long id;
+
 
     private String name;
     private int rollNo;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
     private String email;
     private String subject;
     private int age;
