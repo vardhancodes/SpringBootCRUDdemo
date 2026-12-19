@@ -1,24 +1,37 @@
 package in.strikes.crudSpringBootDemo.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Student {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
 
     private String name;
     private int rollNo;
 
-    public long getId() {
-        return id;
+    private Boolean deleted;
+
+    public Boolean getDeleted() {
+        return deleted;
     }
 
-    public void setId(long id) {
+    public void setDeleted(Boolean deleted) {
+        this.deleted = deleted;
+    }
+
+    public void setId(Long id) {
         this.id = id;
+    }
+
+    public long getId() {
+        return id;
     }
 
     private String email;
