@@ -2,8 +2,13 @@ package in.strikes.crudSpringBootDemo.controller;
 
 import in.strikes.crudSpringBootDemo.entity.Student;
 import in.strikes.crudSpringBootDemo.service.StudentService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/students")
@@ -24,5 +29,27 @@ public class StudentController {
        return "Student Created";
     }
 
+    @GetMapping("/get/{id}")
+    public ResponseEntity<Student> getStudent(@PathVariable Long id){
+        Student studentResp = studentService.getStudent(id);
+        if(studentResp == null)
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+    }
+
+    @GetMapping("/get")
+    public ResponseEntity<List<Student>> getAll()
+    {
+        List<Student> studentResp = studentService.getAll();
+
+        if(studentResp.isEmpty())
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+    }
 
 }

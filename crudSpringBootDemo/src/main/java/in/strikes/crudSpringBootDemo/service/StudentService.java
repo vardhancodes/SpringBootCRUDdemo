@@ -4,6 +4,9 @@ import in.strikes.crudSpringBootDemo.entity.Student;
 import in.strikes.crudSpringBootDemo.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+
 @Service
 public class StudentService {
 
@@ -19,4 +22,30 @@ public class StudentService {
         return studentResp;
 
     }
+
+    public Student getStudent(Long id)
+    {
+        Optional<Student> studentResp = studentRepository.findById(id);
+
+        if(studentResp.isPresent())
+        {
+            return studentResp.get();
+        }
+
+        return null;
+    }
+
+    public List<Student> getAll()
+    {
+        List<Student> studentResp = studentRepository.findAll();
+
+        if(!studentResp.isEmpty())
+        {
+            return studentResp;
+        }
+
+        return null;
+
+    }
 }
+

@@ -12,7 +12,7 @@ public class CrudSpringBootDemoApplication {
 
 		SpringApplication.run(CrudSpringBootDemoApplication.class, args);
 
-		System.out.println("Hello world");
+		System.out.println("Program Started");
 
 	}
 
