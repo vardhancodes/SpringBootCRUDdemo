@@ -47,5 +47,39 @@ public class StudentService {
         return null;
 
     }
+
+    public Student updateById(Long id, Student student)
+    {
+        Optional<Student> studentResp = studentRepository.findById(id);
+
+        if(studentResp.isEmpty())
+        {
+            return null;
+        }
+
+        Student studentToSave = studentResp.get();
+        studentToSave.setName(student.getName());
+        studentToSave.setEmail(student.getEmail());
+        studentToSave.setAge(student.getAge());
+        studentToSave.setSubject(student.getSubject());
+
+        return studentRepository.save(studentToSave);
+
+    }
+
+    public Student deleteById(Long id)
+    {
+        Optional<Student> studentResp = studentRepository.findById(id);
+        if(studentResp.isEmpty())
+        {
+            return null;
+        }
+        Student deleted = studentResp.get();
+        studentRepository.deleteById(id);
+
+        return deleted;
+
+
+    }
 }
 

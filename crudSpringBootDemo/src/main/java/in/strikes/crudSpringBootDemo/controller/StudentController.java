@@ -52,4 +52,26 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.OK).body(studentResp);
     }
 
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Student> updateById(@PathVariable Long id, @RequestBody Student studentReq)
+    {
+        Student studentResp = studentService.updateById(id,studentReq);
+
+        if(studentResp == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Student> deleteById(@PathVariable Long id)
+    {
+        Student studentResp = studentService.deleteById(id);
+
+        if(studentResp == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+    }
+
 }
