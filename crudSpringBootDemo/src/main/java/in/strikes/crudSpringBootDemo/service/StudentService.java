@@ -1,9 +1,12 @@
 package in.strikes.crudSpringBootDemo.service;
 
+import in.strikes.crudSpringBootDemo.dto.StudentRequestDto;
+import in.strikes.crudSpringBootDemo.dto.StudentResponseDto;
 import in.strikes.crudSpringBootDemo.entity.Student;
 import in.strikes.crudSpringBootDemo.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,12 +19,15 @@ public class StudentService {
     {
         this.studentRepository = studentRepository;
     }
-    public Student createStudent(Student studentReq)
-    {
-        studentReq.setDeleted(false);
-        Student studentResp = studentRepository.save(studentReq);
-        return studentResp;
 
+    public StudentResponseDto createStudent(StudentRequestDto studentReq)
+    {
+       Student student = mapToEntity(studentReq);
+       student.setCreatedAt(LocalDateTime.now());
+       student.setUpdatedAt(LocalDateTime.now());
+       Student studentResp = studentRepository.save(student);
+
+       return mapToDto(studentResp);
     }
 
     public Student getStudent(Long id)
@@ -99,6 +105,38 @@ public class StudentService {
         studentRepository.save(studentToSave);
 
         return true;
+    }
+
+    private StudentResponseDto mapToDto(Student student)
+    {
+        StudentResponseDto studentResponseDto = new StudentResponseDto();
+        studentResponseDto.setName(student.getName());
+        studentResponseDto.setEmail(student.getEmail());
+        studentResponseDto.setId(student.getId());
+        studentResponseDto.setAge(student.getAge());
+        studentResponseDto.setRollNo(student.getRollNo());
+        studentResponseDto.setMessage("Student saved Successfully");
+        studentResponseDto.setCreatedAt(student.getCreatedAt());
+        studentResponseDto.setUpdatedAt(student.getUpdatedAt());
+
+        return studentResponseDto;
+
+
+
+    }
+
+    private Student mapToEntity(StudentRequestDto studentRequestDto)
+    {
+        Student student = new Student();
+        student.setName(studentRequestDto.getName());
+        student.setAge(studentRequestDto.getAge());
+        student.setSubject(studentRequestDto.getSubject());
+        student.setEmail(studentRequestDto.getEmail());
+        student.setRollNo(studentRequestDto.getRollNo());
+
+        student.setDeleted(false);
+
+        return student;
     }
 }
 

@@ -1,5 +1,7 @@
 package in.strikes.crudSpringBootDemo.controller;
 
+import in.strikes.crudSpringBootDemo.dto.StudentRequestDto;
+import in.strikes.crudSpringBootDemo.dto.StudentResponseDto;
 import in.strikes.crudSpringBootDemo.entity.Student;
 import in.strikes.crudSpringBootDemo.service.StudentService;
 import org.springframework.http.HttpStatus;
@@ -22,11 +24,11 @@ public class StudentController {
     }
 
     @PostMapping("/create")
-    public String createStudent(@RequestBody Student student)
+    public ResponseEntity<StudentResponseDto> createStudent(@RequestBody StudentRequestDto student)
     {
-       Student createdStudent =  studentService.createStudent(student);
+       StudentResponseDto createdStudent =  studentService.createStudent(student);
 
-       return "Student Created";
+       return ResponseEntity.ok(createdStudent);
     }
 
     @GetMapping("/get/{id}")
